@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f1a57" />
+    <meta name="description" content="LUMINA, gacha waifu dan kostum gratis dengan empat banner dan jaminan di pull ke-100." />
+    <title>LUMINA | Gacha Waifu dan Kostum</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1a57'/%3E%3Cpath d='M16 4q2 10 12 12-10 2-12 12-2-10-12-12 10-2 12-12z' fill='%23f8d083'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Font menyusul, supaya halaman tidak kosong saat internet lambat. -->
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="atas">
+      <a class="merek" href="#summon" aria-label="LUMINA, ke halaman summon">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1q2.4 12.6 15 15-12.6 2.4-15 15-2.4-12.6-15-15 12.6-2.4 15-15z" /></svg>
+        LUMINA
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="#summon">Summon</a>
+        <a href="#koleksi">Koleksi</a>
+        <a href="#riwayat">Riwayat</a>
+      </nav>
+      <p class="total"><b id="total-pull">0</b> pull</p>
+    </header>
+
+    <main>
+      <section id="summon" class="halaman" aria-labelledby="banner-nama">
+        <div id="pendar" class="pendar" aria-hidden="true"></div>
+        <div id="pilih-banner" class="pilih-banner" role="group" aria-label="Pilih banner"></div>
+        <div id="sampul" class="sampul"></div>
+        <div class="info">
+          <h1 id="banner-nama"></h1>
+          <p id="banner-deskripsi" class="deskripsi"></p>
+          <ul id="banner-peluang" class="peluang" aria-label="Peluang dasar setiap pull"></ul>
+          <div class="jaminan">
+            <p class="jaminan-judul"><b id="jaminan-nama"></b><span id="jaminan-angka"></span></p>
+            <div id="jaminan-ukur" class="ukur" role="progressbar" aria-labelledby="jaminan-nama" aria-valuemin="0" aria-valuemax="100"></div>
+            <p id="jaminan-sisa"></p>
+          </div>
+          <div class="aksi">
+            <button class="tombol kedua" type="button" data-pull="1">Pull 1×</button>
+            <button class="tombol utama" type="button" data-pull="10">Pull 10×</button>
+          </div>
+          <p class="catatan">Gratis dan tanpa batas. <button id="buka-peluang" class="tautan" type="button">Lihat isi dan peluang</button></p>
+        </div>
+      </section>
+
+      <section id="koleksi" class="halaman lembar" aria-labelledby="koleksi-judul" hidden>
+        <div class="kepala">
+          <div>
+            <h1 id="koleksi-judul">Koleksi</h1>
+            <p id="koleksi-ringkas"></p>
+          </div>
+          <div id="saring" class="saring" role="group" aria-label="Saring koleksi">
+            <button type="button" data-saring="semua" aria-pressed="true">Semua</button>
+            <button type="button" data-saring="karakter" aria-pressed="false">Karakter</button>
+            <button type="button" data-saring="kostum" aria-pressed="false">Kostum</button>
+          </div>
+        </div>
+        <div id="isi-koleksi" class="rak"></div>
+      </section>
+
+      <section id="riwayat" class="halaman lembar" aria-labelledby="riwayat-judul" hidden>
+        <div class="kepala">
+          <h1 id="riwayat-judul">Riwayat</h1>
+          <label class="pilih">Banner
+            <select id="riwayat-banner"><option value="">Semua banner</option></select>
+          </label>
+        </div>
+        <dl id="statistik" class="statistik"></dl>
+        <ol id="isi-riwayat" class="catatan-pull"></ol>
+        <div class="kaki">
+          <button id="riwayat-lagi" class="tombol kedua" type="button">Tampilkan lebih banyak</button>
+          <button id="hapus-progres" class="tautan" type="button">Hapus semua progres</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="hasil" class="hasil" aria-labelledby="hasil-judul">
+      <div class="meteor" aria-hidden="true"><i></i><b></b></div>
+      <button class="tombol-kecil lewati" type="button">Lewati</button>
+      <div class="hasil-isi">
+        <h2 id="hasil-judul"></h2>
+        <ol class="hasil-kartu"></ol>
+        <p class="hasil-jaminan"></p>
+        <div class="aksi hasil-aksi">
+          <button class="tombol kedua" type="button" value="tutup">Selesai</button>
+          <button class="tombol utama" type="button" value="lagi"></button>
+        </div>
+      </div>
+      <div class="sorotan" hidden></div>
+    </dialog>
+
+    <dialog id="peluang" class="jendela" aria-labelledby="peluang-judul">
+      <button class="tutup" type="button" data-tutup aria-label="Tutup">×</button>
+      <div id="peluang-isi"></div>
+    </dialog>
+
+    <dialog id="detail" class="jendela lebar" aria-labelledby="detail-nama">
+      <button class="tutup" type="button" data-tutup aria-label="Tutup">×</button>
+      <div id="detail-isi" class="detail"></div>
+    </dialog>
+
+    <noscript>Website ini butuh JavaScript.</noscript>
+
+    <!-- Urutan penting: kelas induk dimuat sebelum turunannya. -->
+    <script src="js/data.js"></script>
+    <script src="js/Item.js"></script>
+    <script src="js/Banner.js"></script>
+    <script src="js/Pemain.js"></script>
+    <script src="js/bantu.js"></script>
+    <script src="js/PanggungHasil.js"></script>
+    <script src="js/Aplikasi.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
