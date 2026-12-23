@@ -106,6 +106,7 @@ class Aplikasi {
     }
     document.body.dataset.halaman = nama;
     this.#segarkan();
+    this.#geserKeBanner();
     scrollTo(0, 0);
   }
 
@@ -138,6 +139,16 @@ class Aplikasi {
     $("#banner-peluang").innerHTML = RARITY.map(r =>
       `<li><span class="lencana ${r}">${r}</span> ${persen(banner.peluang[r])}</li>`).join("");
     this.#tampilkanJaminan();
+    this.#geserKeBanner();
+  }
+
+  /** Di HP deretan banner bisa digeser, jadi banner yang terpilih harus kelihatan. */
+  #geserKeBanner() {
+    const deret = $("#pilih-banner");
+    const tombol = $('[aria-pressed="true"]', deret);
+    const luar = deret.getBoundingClientRect();
+    const dalam = tombol.getBoundingClientRect();
+    deret.scrollLeft += dalam.left + dalam.width / 2 - (luar.left + luar.width / 2);
   }
 
   #kalimatJaminan(banner) {
@@ -288,7 +299,7 @@ class Aplikasi {
           <span class="mini">${foto(item)}</span>
           <span class="riwayat-nama"><b>${aman(item.nama)}</b><small>${aman(item.keterangan)}</small></span>
           <span class="lencana ${item.rarity}">${item.rarity}</span>
-          <span class="riwayat-asal"><span>${aman(this.#cariBanner(r.banner)?.nama ?? "Banner lama")}</span><small>Pull ke-${r.pity}, <time datetime="${waktu.toISOString()}">${waktu.toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</time></small></span>
+          <span class="riwayat-asal"><span>${aman(this.#cariBanner(r.banner)?.nama ?? "Banner lama")}</span><small>Jaminan ke-${r.pity},<time datetime="${waktu.toISOString()}">${waktu.toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</time></small></span>
         </li>`;
     }).join("") || `<li class="kosong">${idBanner ? "Belum ada pull di banner ini." : "Belum ada pull. Riwayatmu akan muncul di sini."}</li>`;
     $("#riwayat-lagi").hidden = catatan.length <= this.#batasRiwayat;
